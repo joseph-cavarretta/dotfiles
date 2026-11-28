@@ -25,7 +25,6 @@ tmux
 kitty
 ttf-jetbrains-mono-nerd      # kitty font and neovim icons
 zed
-code                         # VS Code, open-source build
 
 # CLI tools
 glow

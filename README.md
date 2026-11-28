@@ -13,6 +13,8 @@ Hyprland with Waybar on Arch Linux.
 
 ## What's included
 
+Zed is the main editor. Neovim and Vim are the terminal editors.
+
 | Package | Configures | Platform |
 |---|---|---|
 | `zsh` | Shell config, aliases, and functions | both |
@@ -22,8 +24,7 @@ Hyprland with Waybar on Arch Linux.
 | `kitty` | Terminal emulator | both |
 | `git` | Git config | both |
 | `glow` | Markdown viewer theme | both |
-| `vscode` | Editor settings and extensions list | both |
-| `zed` | Editor settings | both |
+| `zed` | Main editor settings | both |
 | `hypr` | Hyprland window manager | Linux |
 | `waybar` | Status bar | Linux |
 | `conky` | Desktop system monitor | Linux |
@@ -46,7 +47,7 @@ make all
 make zsh
 ```
 
-`make all` is OS-aware: it stows the common packages plus `glow`/`vscode` (with the correct
+`make all` is OS-aware: it stows the common packages plus `glow` (with the correct
 per-OS paths) on both platforms, and additionally installs `hypr`/`waybar`/`conky` on Linux.
 Each target runs `stow -t $HOME -R <package>`, so re-running is idempotent.
 
@@ -75,13 +76,6 @@ To add a dependency, add it to the matching list.
 - After it finishes, run `gh auth login`: git uses `gh` as its credential helper
 
 ### What it doesn't cover
-
-#### VSCode extensions
-
-- Install them yourself with
-  `xargs -n1 code --install-extension < vscode/vscode-extensions.txt`
-- The Arch `code` package installs from Open VSX, which doesn't carry Microsoft-only
-  extensions such as Pylance and Copilot
 
 #### Neovim language servers
 

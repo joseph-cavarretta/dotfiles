@@ -22,7 +22,6 @@ brew "tmux"
 cask "kitty"
 cask "font-jetbrains-mono-nerd-font"
 cask "zed"
-cask "visual-studio-code"
 cask "obsidian"
 cask "protonvpn"
 

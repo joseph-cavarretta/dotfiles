@@ -4,9 +4,9 @@ STOW := stow -t $(HOME) -R -d $(CURDIR)
 # Packages stowed on every platform
 COMMON := zsh vim nvim tmux kitty git zed kube
 
-.PHONY: all bootstrap packages common linux $(COMMON) glow vscode hypr waybar conky proton harness
+.PHONY: all bootstrap packages common linux $(COMMON) glow hypr waybar conky proton harness
 
-all: common glow vscode harness
+all: common glow harness
 ifeq ($(OS),Linux)
 all: linux
 endif
@@ -49,17 +49,6 @@ ifeq ($(OS),Darwin)
 	@mkdir -p "$(HOME)/Library/Preferences/glow"
 	@ln -sf "$(CURDIR)/glow/.config/glow/glow.yml" "$(HOME)/Library/Preferences/glow/glow.yml"
 	@ln -sf "$(CURDIR)/glow/.config/glow/atom-one-dark.json" "$(HOME)/Library/Preferences/glow/atom-one-dark.json"
-endif
-
-# vscode: User settings dir differs per OS and isn't stow-shaped, so symlink directly.
-# Restore extensions with: xargs -n1 code --install-extension < vscode/vscode-extensions.txt
-vscode:
-ifeq ($(OS),Darwin)
-	@mkdir -p "$(HOME)/Library/Application Support/Code/User"
-	@ln -sf "$(CURDIR)/vscode/settings.json" "$(HOME)/Library/Application Support/Code/User/settings.json"
-else
-	@mkdir -p "$(HOME)/.config/Code/User"
-	@ln -sf "$(CURDIR)/vscode/settings.json" "$(HOME)/.config/Code/User/settings.json"
 endif
 
 # Claude Code instructions, settings, hooks, style guide, and the delegation MCP server live in
