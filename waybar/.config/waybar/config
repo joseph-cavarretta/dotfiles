@@ -25,7 +25,7 @@
 
   "memory": {
     "interval": 5,
-    "format": "RAM {used}G"
+    "format": "RAM {used:0.2f}G"
   },
 
   "network": {
