@@ -1,0 +1,54 @@
+# Official Arch repos, installed by `make bootstrap` with pacman.
+# One package per line; everything after # is ignored.
+
+# Repo tooling
+base-devel                   # make, and makepkg to build yay
+git
+github-cli                   # gh: git's credential helper
+stow
+
+# Shell (zsh/)
+zsh
+bat                          # `cat` alias
+lsof                         # `ports` and `listen` aliases
+pyenv
+kubectl
+proton-vpn-cli               # `vpn` and `vpnoff` aliases
+networkmanager               # nmcli in .zsh_functions
+
+# Editors and terminal
+vim
+neovim
+ripgrep                      # neovim telescope
+fd                           # neovim telescope
+tmux
+kitty
+ttf-jetbrains-mono-nerd      # kitty font and neovim icons
+zed
+
+# CLI tools
+glow
+jq                           # agent harness, Super+Z
+uv                           # agent harness
+
+# Hyprland session (hypr/)
+hyprland
+hyprlock
+xdg-desktop-portal-hyprland
+pipewire
+wireplumber                  # volume keys call wpctl
+hyprpolkitagent              # admin password prompts
+mako                         # notifications
+
+# Desktop (hypr/, waybar/, conky/, proton/)
+waybar
+network-manager-applet
+conky
+proton-vpn-gtk-app
+wofi
+thunar
+obsidian
+grim                         # screenshots
+slurp                        # screenshots
+wl-clipboard                 # screenshots, neovim clipboard
+ffmpeg                       # makes the lock-screen frame

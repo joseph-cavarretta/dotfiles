@@ -4,11 +4,30 @@ STOW := stow -t $(HOME) -R -d $(CURDIR)
 # Packages stowed on every platform
 COMMON := zsh vim nvim tmux kitty git zed kube
 
-.PHONY: all common linux $(COMMON) glow vscode hypr waybar conky proton harness
+.PHONY: all bootstrap packages common linux $(COMMON) glow hypr waybar conky proton harness
 
-all: common glow vscode harness
+all: common glow harness
 ifeq ($(OS),Linux)
 all: linux
+endif
+
+# Fresh machine: install every package in packages/, then link everything.
+# --needed skips packages that are already installed, so re-running is safe.
+bootstrap: packages
+	$(MAKE) all
+
+packages:
+ifeq ($(OS),Darwin)
+	brew bundle --file=packages/Brewfile
+else
+	sudo pacman -S --needed $$(sed 's/#.*//' packages/arch.txt)
+	@command -v yay >/dev/null || { \
+		tmp=$$(mktemp -d) && \
+		git clone https://aur.archlinux.org/yay-bin.git "$$tmp" && \
+		(cd "$$tmp" && makepkg -si) && rm -rf "$$tmp"; \
+	}
+	yay -S --needed $$(sed 's/#.*//' packages/aur.txt)
+	@mkdir -p "$(HOME)/Pictures/Screenshots"
 endif
 
 common: $(COMMON)
@@ -30,17 +49,6 @@ ifeq ($(OS),Darwin)
 	@mkdir -p "$(HOME)/Library/Preferences/glow"
 	@ln -sf "$(CURDIR)/glow/.config/glow/glow.yml" "$(HOME)/Library/Preferences/glow/glow.yml"
 	@ln -sf "$(CURDIR)/glow/.config/glow/atom-one-dark.json" "$(HOME)/Library/Preferences/glow/atom-one-dark.json"
-endif
-
-# vscode: User settings dir differs per OS and isn't stow-shaped, so symlink directly.
-# Restore extensions with: xargs -n1 code --install-extension < vscode/vscode-extensions.txt
-vscode:
-ifeq ($(OS),Darwin)
-	@mkdir -p "$(HOME)/Library/Application Support/Code/User"
-	@ln -sf "$(CURDIR)/vscode/settings.json" "$(HOME)/Library/Application Support/Code/User/settings.json"
-else
-	@mkdir -p "$(HOME)/.config/Code/User"
-	@ln -sf "$(CURDIR)/vscode/settings.json" "$(HOME)/.config/Code/User/settings.json"
 endif
 
 # Claude Code instructions, settings, hooks, style guide, and the delegation MCP server live in

@@ -13,6 +13,8 @@ Hyprland with Waybar on Arch Linux.
 
 ## What's included
 
+Zed is the main editor. Neovim and Vim are the terminal editors.
+
 | Package | Configures | Platform |
 |---|---|---|
 | `zsh` | Shell config, aliases, and functions | both |
@@ -22,8 +24,7 @@ Hyprland with Waybar on Arch Linux.
 | `kitty` | Terminal emulator | both |
 | `git` | Git config | both |
 | `glow` | Markdown viewer theme | both |
-| `vscode` | Editor settings and extensions list | both |
-| `zed` | Editor settings | both |
+| `zed` | Main editor settings | both |
 | `hypr` | Hyprland window manager | Linux |
 | `waybar` | Status bar | Linux |
 | `conky` | Desktop system monitor | Linux |
@@ -36,6 +37,9 @@ Requires GNU Stow (`sudo pacman -S stow` / `brew install stow`).
 git clone --recurse-submodules https://github.com/joseph-cavarretta/dotfiles.git
 cd dotfiles
 
+# fresh machine: install every package, then symlink everything
+make bootstrap
+
 # symlink everything for this OS (detected via uname)
 make all
 
@@ -43,7 +47,7 @@ make all
 make zsh
 ```
 
-`make all` is OS-aware: it stows the common packages plus `glow`/`vscode` (with the correct
+`make all` is OS-aware: it stows the common packages plus `glow` (with the correct
 per-OS paths) on both platforms, and additionally installs `hypr`/`waybar`/`conky` on Linux.
 Each target runs `stow -t $HOME -R <package>`, so re-running is idempotent.
 
@@ -55,44 +59,38 @@ and the delegation MCP server live in [agent-dev-harness](https://github.com/jos
 
 ## Runtime dependencies
 
-The configs assume these tools are installed. Install them with your platform's package
-manager.
+`make bootstrap` installs every package the configs need, then runs `make all`. The
+package lists live in [`packages/`](packages/):
 
-### Both platforms
+- [`arch.txt`](packages/arch.txt): official Arch repos, installed with `pacman`
+- [`aur.txt`](packages/aur.txt): AUR, installed with `yay`
+- [`Brewfile`](packages/Brewfile): macOS, installed with `brew bundle`
 
-- Git uses `gh` as its credential helper, so `gh` must be on `PATH`.
-- Neovim needs a Nerd Font, `ripgrep`, `fd`, and `make` for telescope, plus a clipboard
-  provider (`wl-clipboard` or `xclip` on Linux; macOS has one built in). Mason installs
-  the LSP servers.
-- Vim loads its plugins as submodules. Run `git submodule update --init --recursive`
-  after cloning.
-- Glow reads its theme from `GLAMOUR_STYLE`, which `.zshenv` sets.
-- The agent harness needs `jq` and `uv` (see the agent-dev-harness README).
-- To restore the VSCode extensions, run
-  `xargs -n1 code --install-extension < vscode/vscode-extensions.txt`.
+To add a dependency, add it to the matching list.
 
-### macOS
+### Before you run it
 
-- The bluetooth helpers (`bt_on`, `bt_off`, and `bt_status`) need `brew install blueutil`.
+- Arch: `sudo pacman -S --needed git base-devel`, so you can clone the repo and run `make`
+- macOS: install Homebrew, which also installs the Xcode command line tools
+- Add an SSH key to GitHub: `make all` clones agent-dev-harness over SSH
+- After it finishes, run `gh auth login`: git uses `gh` as its credential helper
 
-### Arch desktop (Hyprland)
+### What it doesn't cover
 
-Hyprland 0.57 and later loads `hypr/.config/hypr/hyprland.lua`. The repo keeps
-`hyprland.conf` only for machines still on 0.56 or older.
+#### Neovim language servers
 
-Install these with `pacman -S`, except the two marked AUR:
+- Mason installs them from inside Neovim
 
-- Session services: `xdg-desktop-portal-hyprland`, `pipewire`, `wireplumber` (the
-  volume keys call `wpctl`), `hyprpolkitagent` for admin password prompts, and `mako`
-  for notifications. `hyprland.lua` starts the last two at login.
-- Bar and tray: `waybar` and `network-manager-applet`.
-- Apps opened by keybinds: `kitty`, `wofi`, `thunar`, `zed`, `obsidian`, and
-  `google-chrome` (AUR). `Super+Z` also needs `jq`.
-- Screenshots (`Print` or `Super+Shift+S`): `grim`, `slurp`, and `wl-clipboard`. They
-  save to `~/Pictures/Screenshots/`, so create that folder first.
-- Wallpaper: `mpvpaper` (AUR) plus a video wallpaper at `~/.wallpaper/…mp4`. The video
-  is machine-local and not tracked here. The launcher is
-  `hypr/.config/hypr/scripts/mpvpaper-loop.sh`.
-- Lock screen (`Super+L`): `hyprlock` plus a still frame of the wallpaper at
-  `~/.wallpaper/cherry-blossom-lock.png`, also machine-local. The `ffmpeg` command that
-  makes the frame is in `hypr/.config/hypr/hyprlock.conf`.
+#### Wallpaper and lock screen
+
+These files stay on each machine and aren't tracked in git:
+
+- The wallpaper video. `hypr/.config/hypr/scripts/mpvpaper-loop.sh` expects it at
+  `~/.wallpaper/cherry-blossom-ghost-of-tsushima-moewalls-com.mp4`
+- The lock-screen frame, `~/.wallpaper/cherry-blossom-lock.png`. The `ffmpeg` command
+  that makes it is in `hypr/.config/hypr/hyprlock.conf`
+
+#### Hyprland version
+
+- Hyprland 0.57 and later loads `hyprland.lua`. The repo keeps `hyprland.conf` only for
+  machines on 0.56 or older
