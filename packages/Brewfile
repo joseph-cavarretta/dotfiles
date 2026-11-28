@@ -1,0 +1,32 @@
+# macOS, installed by `make bootstrap` with `brew bundle`.
+
+# Repo tooling
+brew "git"
+brew "gh"                    # git's credential helper
+brew "stow"
+
+# Shell (zsh/)
+brew "bat"                   # `cat` alias
+brew "pyenv"
+brew "pyenv-virtualenv"
+brew "kubectl"
+brew "kubecolor"
+brew "blueutil"              # bt_on, bt_off, bt_status
+
+# Editors and terminal
+brew "vim"
+brew "neovim"
+brew "ripgrep"               # neovim telescope
+brew "fd"                    # neovim telescope
+brew "tmux"
+cask "kitty"
+cask "font-jetbrains-mono-nerd-font"
+cask "zed"
+cask "visual-studio-code"
+cask "obsidian"
+cask "protonvpn"
+
+# CLI tools
+brew "glow"
+brew "jq"                    # agent harness
+brew "uv"                    # agent harness

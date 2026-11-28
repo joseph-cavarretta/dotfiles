@@ -4,11 +4,30 @@ STOW := stow -t $(HOME) -R -d $(CURDIR)
 # Packages stowed on every platform
 COMMON := zsh vim nvim tmux kitty git zed kube
 
-.PHONY: all common linux $(COMMON) glow vscode hypr waybar conky proton harness
+.PHONY: all bootstrap packages common linux $(COMMON) glow vscode hypr waybar conky proton harness
 
 all: common glow vscode harness
 ifeq ($(OS),Linux)
 all: linux
+endif
+
+# Fresh machine: install every package in packages/, then link everything.
+# --needed skips packages that are already installed, so re-running is safe.
+bootstrap: packages
+	$(MAKE) all
+
+packages:
+ifeq ($(OS),Darwin)
+	brew bundle --file=packages/Brewfile
+else
+	sudo pacman -S --needed $$(sed 's/#.*//' packages/arch.txt)
+	@command -v yay >/dev/null || { \
+		tmp=$$(mktemp -d) && \
+		git clone https://aur.archlinux.org/yay-bin.git "$$tmp" && \
+		(cd "$$tmp" && makepkg -si) && rm -rf "$$tmp"; \
+	}
+	yay -S --needed $$(sed 's/#.*//' packages/aur.txt)
+	@mkdir -p "$(HOME)/Pictures/Screenshots"
 endif
 
 common: $(COMMON)

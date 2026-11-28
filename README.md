@@ -36,6 +36,9 @@ Requires GNU Stow (`sudo pacman -S stow` / `brew install stow`).
 git clone --recurse-submodules https://github.com/joseph-cavarretta/dotfiles.git
 cd dotfiles
 
+# fresh machine: install every package, then symlink everything
+make bootstrap
+
 # symlink everything for this OS (detected via uname)
 make all
 
@@ -55,80 +58,45 @@ and the delegation MCP server live in [agent-dev-harness](https://github.com/jos
 
 ## Runtime dependencies
 
-The configs assume these tools are installed.
+`make bootstrap` installs every package the configs need, then runs `make all`. The
+package lists live in [`packages/`](packages/):
 
-### Both platforms
+- [`arch.txt`](packages/arch.txt): official Arch repos, installed with `pacman`
+- [`aur.txt`](packages/aur.txt): AUR, installed with `yay`
+- [`Brewfile`](packages/Brewfile): macOS, installed with `brew bundle`
 
-#### Git
+To add a dependency, add it to the matching list.
 
-- `gh` on `PATH`, used as the credential helper
+### Before you run it
 
-#### Neovim
+- Arch: `sudo pacman -S --needed git base-devel`, so you can clone the repo and run `make`
+- macOS: install Homebrew, which also installs the Xcode command line tools
+- Add an SSH key to GitHub: `make all` clones agent-dev-harness over SSH
+- After it finishes, run `gh auth login`: git uses `gh` as its credential helper
 
-- A Nerd Font
-- `ripgrep`, `fd`, and `make` for telescope
-- `wl-clipboard` or `xclip` on Linux (macOS has a clipboard built in)
-- LSP servers install through Mason
-
-#### Vim
-
-- Run `git submodule update --init --recursive` after cloning
-
-#### Glow
-
-- `GLAMOUR_STYLE` sets the theme (defined in `.zshenv`)
-
-#### Agent harness
-
-- `jq` and `uv` (see the agent-dev-harness README)
+### What it doesn't cover
 
 #### VSCode extensions
 
-- Restore with `xargs -n1 code --install-extension < vscode/vscode-extensions.txt`
+- Install them yourself with
+  `xargs -n1 code --install-extension < vscode/vscode-extensions.txt`
+- The Arch `code` package installs from Open VSX, which doesn't carry Microsoft-only
+  extensions such as Pylance and Copilot
 
-### macOS
+#### Neovim language servers
 
-#### Bluetooth helpers
+- Mason installs them from inside Neovim
 
-- `blueutil` (`brew install blueutil`) for `bt_on`, `bt_off`, and `bt_status`
+#### Wallpaper and lock screen
 
-### Arch desktop (Hyprland)
+These files stay on each machine and aren't tracked in git:
 
-Hyprland 0.57 and later loads `hypr/.config/hypr/hyprland.lua`. The repo keeps
-`hyprland.conf` only for machines on 0.56 or older. Install everything below with
-`pacman -S` unless it says AUR.
+- The wallpaper video. `hypr/.config/hypr/scripts/mpvpaper-loop.sh` expects it at
+  `~/.wallpaper/cherry-blossom-ghost-of-tsushima-moewalls-com.mp4`
+- The lock-screen frame, `~/.wallpaper/cherry-blossom-lock.png`. The `ffmpeg` command
+  that makes it is in `hypr/.config/hypr/hyprlock.conf`
 
-#### Session services
+#### Hyprland version
 
-- `xdg-desktop-portal-hyprland`
-- `pipewire` and `wireplumber` (the volume keys call `wpctl`)
-- `hyprpolkitagent` for admin password prompts, started at login
-- `mako` for notifications, started at login
-
-#### Bar and tray
-
-- `waybar`
-- `network-manager-applet`
-
-#### Keybind apps
-
-- `kitty`, `wofi`, `thunar`, and `obsidian`
-- `zed`, plus `jq` for `Super+Z`
-- `google-chrome` (AUR) for `Super+G`, `Super+C`, `Super+Y`, and `Super+I`
-
-#### Screenshots
-
-- `grim`, `slurp`, and `wl-clipboard`
-- The folder `~/Pictures/Screenshots/` must exist
-
-#### Wallpaper
-
-- `mpvpaper` (AUR)
-- A video at `~/.wallpaper/…mp4`, kept on the machine and not tracked here
-- Launcher: `hypr/.config/hypr/scripts/mpvpaper-loop.sh`
-
-#### Lock screen
-
-- `hyprlock`, opened with `Super+L`
-- A still frame at `~/.wallpaper/cherry-blossom-lock.png`, kept on the machine
-- The `ffmpeg` command that makes the frame is in `hypr/.config/hypr/hyprlock.conf`
+- Hyprland 0.57 and later loads `hyprland.lua`. The repo keeps `hyprland.conf` only for
+  machines on 0.56 or older

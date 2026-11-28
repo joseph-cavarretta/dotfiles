@@ -1,0 +1,7 @@
+# AUR, installed by `make bootstrap` with yay (built first if missing).
+# One package per line; everything after # is ignored.
+
+pyenv-virtualenv             # zsh prompt shows the active virtualenv
+kubecolor                    # wraps kubectl to color its output
+google-chrome                # Super+G, Super+C, Super+Y, Super+I
+mpvpaper                     # video wallpaper
