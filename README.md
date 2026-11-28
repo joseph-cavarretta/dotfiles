@@ -1,4 +1,4 @@
-# dotfiles
+# Dotfiles
 
 Personal configuration files, managed as [GNU Stow](https://www.gnu.org/software/stow/) packages and symlinked into `$HOME`. Cross-platform: macOS and Arch Linux.
 
@@ -11,7 +11,7 @@ Hyprland with Waybar on Arch Linux.
 ![Terminal and editor](assets/hyprland-terminal-editor.png)
 ![Obsidian graph](assets/hyprland-obsidian-graph.png)
 
-## What's Included
+## What's included
 
 | Package | Configures | Platform |
 |---|---|---|
@@ -55,31 +55,44 @@ and the delegation MCP server live in [agent-dev-harness](https://github.com/jos
 
 ## Runtime dependencies
 
-Configs assume these tools are present (install per platform):
+The configs assume these tools are installed. Install them with your platform's package
+manager.
 
-- **git** — `gh` on `PATH` (used as the credential helper).
-- **nvim** — a Nerd Font, `ripgrep` + `fd` + `make` (telescope), and a clipboard provider
-  (`wl-clipboard`/`xclip` on Linux; built-in on macOS). LSP servers install via Mason.
-- **vim** — plugins are submodules; run `git submodule update --init --recursive` after cloning.
-- **glow** — theme is resolved via `GLAMOUR_STYLE` (set in `.zshenv`).
-- **harness** — `jq` and `uv` (see the agent-dev-harness README).
-- **macOS bluetooth helpers** (`bt_on`/`bt_off`/`bt_status`) — `brew install blueutil`.
-- **VSCode extensions** — restore with
+### Both platforms
+
+- Git uses `gh` as its credential helper, so `gh` must be on `PATH`.
+- Neovim needs a Nerd Font, `ripgrep`, `fd`, and `make` for telescope, plus a clipboard
+  provider (`wl-clipboard` or `xclip` on Linux; macOS has one built in). Mason installs
+  the LSP servers.
+- Vim loads its plugins as submodules. Run `git submodule update --init --recursive`
+  after cloning.
+- Glow reads its theme from `GLAMOUR_STYLE`, which `.zshenv` sets.
+- The agent harness needs `jq` and `uv` (see the agent-dev-harness README).
+- To restore the VSCode extensions, run
   `xargs -n1 code --install-extension < vscode/vscode-extensions.txt`.
-- **Hyprland version** — 0.57+ loads `hypr/.config/hypr/hyprland.lua`;
-  `hyprland.conf` is kept only for machines still on 0.56 or older.
-- **Arch desktop** (Hyprland) — install with `pacman -S` unless marked AUR:
-  - Session: `xdg-desktop-portal-hyprland`, `pipewire` + `wireplumber` (volume keys
-    use `wpctl`), `hyprpolkitagent` (admin password prompts), and `mako`
-    (notifications). The last two are started from `hyprland.lua`.
-  - Bar and tray: `waybar` and `network-manager-applet` (`nm-applet`).
-  - Keybind apps: `kitty`, `wofi`, `thunar`, `zed` (`Super+Z` also needs `jq`),
-    `obsidian`, and `google-chrome` (AUR; `Super+G/C/Y/I`).
-  - Screenshots (`Print`, `Super+Shift+S`): `grim`, `slurp`, and `wl-clipboard`,
-    saving to `~/Pictures/Screenshots/` (create it first).
-  - Wallpaper: `mpvpaper` (AUR) plus a video wallpaper at `~/.wallpaper/…mp4`
-    (machine-local, not tracked here). The launcher is tracked at
-    `hypr/.config/hypr/scripts/mpvpaper-loop.sh`.
-- **Lock screen** (`Super+L`) — `hyprlock`, plus a still frame of the wallpaper at
-  `~/.wallpaper/cherry-blossom-lock.png` (machine-local; `ffmpeg` command in
-  `hypr/.config/hypr/hyprlock.conf`).
+
+### macOS
+
+- The bluetooth helpers (`bt_on`, `bt_off`, and `bt_status`) need `brew install blueutil`.
+
+### Arch desktop (Hyprland)
+
+Hyprland 0.57 and later loads `hypr/.config/hypr/hyprland.lua`. The repo keeps
+`hyprland.conf` only for machines still on 0.56 or older.
+
+Install these with `pacman -S`, except the two marked AUR:
+
+- Session services: `xdg-desktop-portal-hyprland`, `pipewire`, `wireplumber` (the
+  volume keys call `wpctl`), `hyprpolkitagent` for admin password prompts, and `mako`
+  for notifications. `hyprland.lua` starts the last two at login.
+- Bar and tray: `waybar` and `network-manager-applet`.
+- Apps opened by keybinds: `kitty`, `wofi`, `thunar`, `zed`, `obsidian`, and
+  `google-chrome` (AUR). `Super+Z` also needs `jq`.
+- Screenshots (`Print` or `Super+Shift+S`): `grim`, `slurp`, and `wl-clipboard`. They
+  save to `~/Pictures/Screenshots/`, so create that folder first.
+- Wallpaper: `mpvpaper` (AUR) plus a video wallpaper at `~/.wallpaper/…mp4`. The video
+  is machine-local and not tracked here. The launcher is
+  `hypr/.config/hypr/scripts/mpvpaper-loop.sh`.
+- Lock screen (`Super+L`): `hyprlock` plus a still frame of the wallpaper at
+  `~/.wallpaper/cherry-blossom-lock.png`, also machine-local. The `ffmpeg` command that
+  makes the frame is in `hypr/.config/hypr/hyprlock.conf`.
