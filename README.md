@@ -66,9 +66,20 @@ Configs assume these tools are present (install per platform):
 - **macOS bluetooth helpers** (`bt_on`/`bt_off`/`bt_status`) — `brew install blueutil`.
 - **VSCode extensions** — restore with
   `xargs -n1 code --install-extension < vscode/vscode-extensions.txt`.
-- **Arch desktop** (Hyprland) — `mpvpaper` plus a video wallpaper at `~/.wallpaper/…mp4`
-  (machine-local, not tracked here). The launcher is tracked at
-  `hypr/.config/hypr/scripts/mpvpaper-loop.sh`.
+- **Hyprland version** — 0.57+ loads `hypr/.config/hypr/hyprland.lua`;
+  `hyprland.conf` is kept only for machines still on 0.56 or older.
+- **Arch desktop** (Hyprland) — install with `pacman -S` unless marked AUR:
+  - Session: `xdg-desktop-portal-hyprland`, `pipewire` + `wireplumber` (volume keys
+    use `wpctl`), `hyprpolkitagent` (admin password prompts), and `mako`
+    (notifications). The last two are started from `hyprland.lua`.
+  - Bar and tray: `waybar` and `network-manager-applet` (`nm-applet`).
+  - Keybind apps: `kitty`, `wofi`, `thunar`, `zed` (`Super+Z` also needs `jq`),
+    `obsidian`, and `google-chrome` (AUR; `Super+G/C/Y/I`).
+  - Screenshots (`Print`, `Super+Shift+S`): `grim`, `slurp`, and `wl-clipboard`,
+    saving to `~/Pictures/Screenshots/` (create it first).
+  - Wallpaper: `mpvpaper` (AUR) plus a video wallpaper at `~/.wallpaper/…mp4`
+    (machine-local, not tracked here). The launcher is tracked at
+    `hypr/.config/hypr/scripts/mpvpaper-loop.sh`.
 - **Lock screen** (`Super+L`) — `hyprlock`, plus a still frame of the wallpaper at
   `~/.wallpaper/cherry-blossom-lock.png` (machine-local; `ffmpeg` command in
   `hypr/.config/hypr/hyprlock.conf`).
