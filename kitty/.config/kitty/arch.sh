@@ -5,5 +5,5 @@
 . /etc/os-release 2>/dev/null
 [ "$ID" = "arch" ] || exit 0
 
-# Match Obsidian's 0.85 window opacity (see hyprland.conf)
+# Match Obsidian's 0.85 window opacity (see hyprland.lua)
 echo "background_opacity 0.85"
