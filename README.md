@@ -55,44 +55,80 @@ and the delegation MCP server live in [agent-dev-harness](https://github.com/jos
 
 ## Runtime dependencies
 
-The configs assume these tools are installed. Install them with your platform's package
-manager.
+The configs assume these tools are installed.
 
 ### Both platforms
 
-- Git uses `gh` as its credential helper, so `gh` must be on `PATH`.
-- Neovim needs a Nerd Font, `ripgrep`, `fd`, and `make` for telescope, plus a clipboard
-  provider (`wl-clipboard` or `xclip` on Linux; macOS has one built in). Mason installs
-  the LSP servers.
-- Vim loads its plugins as submodules. Run `git submodule update --init --recursive`
-  after cloning.
-- Glow reads its theme from `GLAMOUR_STYLE`, which `.zshenv` sets.
-- The agent harness needs `jq` and `uv` (see the agent-dev-harness README).
-- To restore the VSCode extensions, run
-  `xargs -n1 code --install-extension < vscode/vscode-extensions.txt`.
+#### Git
+
+- `gh` on `PATH`, used as the credential helper
+
+#### Neovim
+
+- A Nerd Font
+- `ripgrep`, `fd`, and `make` for telescope
+- `wl-clipboard` or `xclip` on Linux (macOS has a clipboard built in)
+- LSP servers install through Mason
+
+#### Vim
+
+- Run `git submodule update --init --recursive` after cloning
+
+#### Glow
+
+- `GLAMOUR_STYLE` sets the theme (defined in `.zshenv`)
+
+#### Agent harness
+
+- `jq` and `uv` (see the agent-dev-harness README)
+
+#### VSCode extensions
+
+- Restore with `xargs -n1 code --install-extension < vscode/vscode-extensions.txt`
 
 ### macOS
 
-- The bluetooth helpers (`bt_on`, `bt_off`, and `bt_status`) need `brew install blueutil`.
+#### Bluetooth helpers
+
+- `blueutil` (`brew install blueutil`) for `bt_on`, `bt_off`, and `bt_status`
 
 ### Arch desktop (Hyprland)
 
 Hyprland 0.57 and later loads `hypr/.config/hypr/hyprland.lua`. The repo keeps
-`hyprland.conf` only for machines still on 0.56 or older.
+`hyprland.conf` only for machines on 0.56 or older. Install everything below with
+`pacman -S` unless it says AUR.
 
-Install these with `pacman -S`, except the two marked AUR:
+#### Session services
 
-- Session services: `xdg-desktop-portal-hyprland`, `pipewire`, `wireplumber` (the
-  volume keys call `wpctl`), `hyprpolkitagent` for admin password prompts, and `mako`
-  for notifications. `hyprland.lua` starts the last two at login.
-- Bar and tray: `waybar` and `network-manager-applet`.
-- Apps opened by keybinds: `kitty`, `wofi`, `thunar`, `zed`, `obsidian`, and
-  `google-chrome` (AUR). `Super+Z` also needs `jq`.
-- Screenshots (`Print` or `Super+Shift+S`): `grim`, `slurp`, and `wl-clipboard`. They
-  save to `~/Pictures/Screenshots/`, so create that folder first.
-- Wallpaper: `mpvpaper` (AUR) plus a video wallpaper at `~/.wallpaper/…mp4`. The video
-  is machine-local and not tracked here. The launcher is
-  `hypr/.config/hypr/scripts/mpvpaper-loop.sh`.
-- Lock screen (`Super+L`): `hyprlock` plus a still frame of the wallpaper at
-  `~/.wallpaper/cherry-blossom-lock.png`, also machine-local. The `ffmpeg` command that
-  makes the frame is in `hypr/.config/hypr/hyprlock.conf`.
+- `xdg-desktop-portal-hyprland`
+- `pipewire` and `wireplumber` (the volume keys call `wpctl`)
+- `hyprpolkitagent` for admin password prompts, started at login
+- `mako` for notifications, started at login
+
+#### Bar and tray
+
+- `waybar`
+- `network-manager-applet`
+
+#### Keybind apps
+
+- `kitty`, `wofi`, `thunar`, and `obsidian`
+- `zed`, plus `jq` for `Super+Z`
+- `google-chrome` (AUR) for `Super+G`, `Super+C`, `Super+Y`, and `Super+I`
+
+#### Screenshots
+
+- `grim`, `slurp`, and `wl-clipboard`
+- The folder `~/Pictures/Screenshots/` must exist
+
+#### Wallpaper
+
+- `mpvpaper` (AUR)
+- A video at `~/.wallpaper/…mp4`, kept on the machine and not tracked here
+- Launcher: `hypr/.config/hypr/scripts/mpvpaper-loop.sh`
+
+#### Lock screen
+
+- `hyprlock`, opened with `Super+L`
+- A still frame at `~/.wallpaper/cherry-blossom-lock.png`, kept on the machine
+- The `ffmpeg` command that makes the frame is in `hypr/.config/hypr/hyprlock.conf`
