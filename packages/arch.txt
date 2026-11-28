@@ -38,7 +38,6 @@ xdg-desktop-portal-hyprland
 pipewire
 wireplumber                  # volume keys call wpctl
 hyprpolkitagent              # admin password prompts
-mako                         # notifications
 
 # Desktop (hypr/, waybar/, conky/, proton/)
 waybar
