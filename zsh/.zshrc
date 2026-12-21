@@ -44,6 +44,14 @@ fi
 
 
 # ------------------------------------------------------------
+# SSH SESSIONS
+# Logins over SSH (the phone, via Tailscale) attach to one persistent tmux session,
+# so a dropped connection doesn't end what's running. Local terminals are unaffected.
+if [[ -n $SSH_CONNECTION && -z $TMUX ]] && command -v tmux >/dev/null 2>&1; then
+  exec tmux new-session -A -s phone
+fi
+
+# ------------------------------------------------------------
 # SOURCES
 
 [ -f "$HOME/.zsh_functions" ] && source "$HOME/.zsh_functions"
